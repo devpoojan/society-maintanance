@@ -212,10 +212,10 @@ Build a professional, bilingual, mobile-first application for managing the maint
 - [x] Configure Firebase (Client SDK & Admin SDK singletons, .env.example)
 - [x] Configure PWA (manifest.json, icon.svg)
 - [x] Establish testing framework (Vitest, currency math tests, i18n parity tests)
+- [x] Implement authentication (Mobile + Password identity mapping, custom claims, RBAC route middleware, Admin safeguards)
 
 ### Pending
 
-- [ ] Implement authentication (Mobile + Password identity mapping, custom claims, RBAC)
 - [ ] Build setup wizard (6-step guided onboarding, Excel flat/member import)
 - [ ] Build Admin Portal
 - [ ] Build Member Portal
@@ -230,6 +230,40 @@ Build a professional, bilingual, mobile-first application for managing the maint
 - [ ] Deploy production application
 
 ## Development Session Notes
+
+### Session 2 — Phase 2: Authentication & Authorization
+Date: 2026-10-26
+
+Objective: Implement mobile number + password login, secure server-only identity mapping, custom claims, RBAC route protection, Admin safeguards, and bilingual UI.
+
+Completed:
+- Implemented mobile number E.164 normalization (`normalizeMobileToE164`) supporting Indian and international formats.
+- Built server-only `auth_mappings` collection connecting mobile numbers with Firebase Authentication identities.
+- Implemented server-side auth service (`createUserWithMobile`, `verifyMobileCredentials`, `disableAdminAccount`, `adminResetMemberPassword`).
+- Enforced Admin safeguards: Admin self-disable prevention and last active Admin protection.
+- Built API Route Handlers: `/api/auth/login`, `/api/auth/logout`, `/api/auth/me`.
+- Implemented Next.js route middleware guarding `/admin/*` and `/member/*` with role enforcement and login redirects.
+- Built bilingual SaaS Login page (`/[locale]/(auth)/login`) with react-hook-form, zod validation, password visibility toggle, and error alerts.
+- Built `AuthProvider` context and client hook (`useAuth`).
+- Created initial Administrator provisioning CLI script (`scripts/bootstrap-admin.ts` / `npm run bootstrap:admin`).
+- Added unit tests for phone normalization, validation schemas, and admin self-disable/last-admin safeguards (24/24 tests passing).
+
+Files Changed:
+- `src/types/auth.ts`, `src/lib/auth/phone.ts`, `src/lib/auth/phone.test.ts`
+- `src/lib/auth/validation.ts`, `src/lib/auth/validation.test.ts`
+- `src/lib/auth/service.ts`, `src/lib/auth/service.test.ts`
+- `src/app/api/auth/login/route.ts`, `src/app/api/auth/logout/route.ts`, `src/app/api/auth/me/route.ts`
+- `src/middleware.ts`, `src/contexts/AuthContext.tsx`, `src/app/[locale]/layout.tsx`
+- `src/app/[locale]/(auth)/login/page.tsx`, `scripts/bootstrap-admin.ts`, `package.json`
+- `docs/IMPLEMENTATION_PLAN.md`, `docs/CHANGELOG.md`, `memory.md`
+
+Tests Executed:
+- `npm run test`: 5 test files, 24 tests passed.
+- `npm run build`: Production build succeeded with dynamic API routes and static `/login` pages for `/en` and `/gu`.
+
+Issues: None.
+
+Next Steps: Begin Phase 3 — Society Setup (6-step setup wizard, flat & wing models, Excel import parser, opening balances).
 
 ### Session 1 — Phase 1: Project Foundation & Architecture
 Date: 2026-10-26

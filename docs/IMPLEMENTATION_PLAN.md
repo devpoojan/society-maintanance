@@ -2,7 +2,7 @@
 
 ## Project Status
 
-Phase 1 (Foundation) complete and verified. Phase 2 pending.
+Phase 1 (Foundation) & Phase 2 (Authentication) complete and verified. Phase 3 pending.
 
 ## Phase 1 — Foundation
 
@@ -18,13 +18,13 @@ Phase 1 (Foundation) complete and verified. Phase 2 pending.
 
 ## Phase 2 — Authentication
 
-- [ ] Implement Firebase Authentication
-- [ ] Implement secure mobile login mapping
-- [ ] Implement Admin authentication
-- [ ] Implement Member authentication
-- [ ] Implement account status checks
-- [ ] Implement role-based route protection
-- [ ] Implement secure password recovery
+- [x] Implement Firebase Authentication
+- [x] Implement secure mobile login mapping
+- [x] Implement Admin authentication
+- [x] Implement Member authentication
+- [x] Implement account status checks
+- [x] Implement role-based route protection
+- [x] Implement secure password recovery
 
 ## Phase 3 — Society Setup
 

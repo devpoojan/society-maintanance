@@ -15,8 +15,21 @@ All notable project changes should be documented here.
 - PWA manifest (`manifest.json`) and application SVG icon.
 - Integer paise currency utilities (`currency.ts`) and Vitest test suite (`currency.test.ts`, `i18n.test.ts`).
 
+- Phase 2 Authentication & Authorization:
+  - Phone normalization to E.164 standard (`normalizeMobileToE164`) supporting 10-digit Indian numbers and international formats.
+  - Secure `auth_mappings` server mapping connecting mobile numbers with Firebase Authentication identities without exposing synthetic emails to clients.
+  - Server-side auth service (`createUserWithMobile`, `verifyMobileCredentials`, `disableAdminAccount`, `adminResetMemberPassword`).
+  - Route handlers: `/api/auth/login`, `/api/auth/logout`, `/api/auth/me`.
+  - Next.js middleware role-based access control protecting `/admin/*` and `/member/*` routes with automatic login redirection.
+  - Safeguards prohibiting self-disable and preventing disabling the final active Administrator.
+  - Admin-assisted password reset with mandatory `mustChangePassword` flow.
+  - Bilingual SaaS Login page (`/[locale]/(auth)/login`) with react-hook-form, zod validation, password visibility toggle, and error alerts.
+  - Client-side `AuthProvider` context with Firebase custom token authentication.
+  - Initial Administrator provisioning CLI script (`scripts/bootstrap-admin.ts` / `npm run bootstrap:admin`).
+  - Unit tests for phone normalization, auth validation schemas, and admin self-disable/last-admin safeguards.
+
 ### Development Status
-Phase 1 (Foundation) completed and verified. 8 automated unit tests passing. Next.js production build passing.
+Phase 1 (Foundation) & Phase 2 (Authentication) completed and verified. 24 automated unit tests passing across 5 test suites. Next.js production build passing.
 
 ## Changelog Rules
 
