@@ -64,8 +64,18 @@ All notable project changes should be documented here.
   - API endpoints: `/api/payments`, `/api/payments/advances`, `/api/payments/advances/apply`, `/api/payments/reverse`.
   - Comprehensive unit tests covering receipt numbering, payment allocations, advance credit applications, and reversal guards (66/66 tests passing).
 
+- Phase 7 Society Income & Expenses:
+  - Finance categories service (`src/lib/finance/categories.ts`) auto-initializing default income and expense categories, plus supporting custom category creation.
+  - Authoritative other income posting and reversal service (`src/lib/finance/income.ts`) registering `RECEIPT` ledger entries and updating financial summary balances.
+  - Authoritative society expense posting and reversal service (`src/lib/finance/expenses.ts`) registering `PAYMENT` ledger entries (negative signed amount), reducing available balance, tracking vendor information, and updating summary balances.
+  - Reversal workflows for income and expenses enforcing immutability and registering compensating `REVERSAL` ledger entries.
+  - Secure file upload API route (`/api/uploads`) for supporting bills and receipts with strict MIME type and 5MB size validation.
+  - API endpoints: `/api/finance/categories`, `/api/finance/income`, `/api/finance/income/reverse`, `/api/finance/expenses`, `/api/finance/expenses/reverse`, `/api/uploads`.
+  - Comprehensive unit tests for categories, income, expenses, and reversals (70/70 tests passing).
+  - English and Gujarati translation parity for income and expenses modules.
+
 ### Development Status
-Phases 1 through 6 completed and verified. 66 automated unit and integration tests passing across 18 test suites. Next.js production build passing with 29 pre-rendered routes, static pages, and dynamic endpoints.
+Phases 1 through 7 completed and verified. 70 automated unit and integration tests passing across 21 test suites. Next.js production build passing with 35 pre-rendered routes, static pages, and dynamic endpoints.
 
 ## Changelog Rules
 

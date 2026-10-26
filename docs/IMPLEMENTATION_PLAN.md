@@ -72,12 +72,12 @@ Phase 1 (Foundation), Phase 2 (Authentication), Phase 3 (Society Setup) & Phase 
 
 ## Phase 7 — Income and Expenses
 
-- [ ] Income categories
-- [ ] Other income entry
-- [ ] Expense categories
-- [ ] Detailed expense entry
-- [ ] File uploads
-- [ ] Reversal workflows
+- [x] Income categories
+- [x] Other income entry
+- [x] Expense categories
+- [x] Detailed expense entry
+- [x] File uploads
+- [x] Reversal workflows
 
 ## Phase 8 — Dashboards
 

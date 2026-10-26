@@ -217,18 +217,57 @@ Build a professional, bilingual, mobile-first application for managing the maint
 - [x] Implement financial ledger (Integer paise engine, immutable entries, compensating reversals, idempotency, audit trail, reconciliation engine)
 - [x] Implement maintenance billing (Deterministic billing, rate snapshots, scheduled jobs, late penalties, special charges)
 - [x] Implement payments (Admin entry, multi-bill allocation, advance management, PDF receipts)
+- [x] Implement income and expenses (Categories, entry, ledger integration, compensating reversals, attachments)
 
 ### Pending
 
 - [ ] Build Admin Portal
 - [ ] Build Member Portal
-- [ ] Implement income and expenses
 - [ ] Implement reports (14 financial reports, FY April-March filters, Excel/PDF exports)
 - [ ] Implement notices & in-app reminders
 - [ ] Complete comprehensive security and financial reconciliation testing
 - [ ] Deploy production application
 
 ## Development Session Notes
+
+### Session 7 — Phase 7: Society Income & Expenses
+Date: 2026-10-26
+
+Objective: Implement income and expense category management, authoritative posting with synchronous ledger updates, compensating reversal workflows, and bill/invoice file uploads.
+
+Completed:
+- Defined comprehensive financial models in `src/types/incomeExpense.ts` (`FinanceCategory`, `IncomeRecord`, `ExpenseRecord`).
+- Built category service in `src/lib/finance/categories.ts` with auto-initialization for standard default categories (Parking, Donations, Bank Interest, Hall Booking; Security Salary, Cleaning, Electricity, Water, Lift, Repairs, etc.) and custom category creation.
+- Built authoritative society other income service in `src/lib/finance/income.ts`:
+  - `postIncome`: Registers income document, posts immutable `RECEIPT` ledger entry, and increases available balance.
+  - `reverseIncome`: Validates posted status, posts compensating `REVERSAL` ledger entry, and reduces available balance.
+- Built authoritative society expense service in `src/lib/finance/expenses.ts`:
+  - `postExpense`: Registers expense document, posts immutable `PAYMENT` ledger entry (negative signed amount), decreases available cash balance, and increases total expenses.
+  - `reverseExpense`: Validates posted status, posts compensating `REVERSAL` ledger entry (positive signed amount), and restores available cash balance and total expenses.
+- Built file upload route (`/api/uploads`) with strict MIME type whitelist (JPG, PNG, WEBP, PDF) and 5MB size limit.
+- Built API route handlers: `/api/finance/categories`, `/api/finance/income`, `/api/finance/income/reverse`, `/api/finance/expenses`, `/api/finance/expenses/reverse`, `/api/uploads`.
+- Updated message dictionaries `en.json` and `gu.json` with 100% key parity for income and expenses modules.
+- Added comprehensive unit tests for categories, income, expenses, and reversal guards (70/70 tests passing).
+
+Files Changed:
+- `src/types/incomeExpense.ts`
+- `src/lib/finance/categories.ts`, `src/lib/finance/categories.test.ts`
+- `src/lib/finance/income.ts`, `src/lib/finance/income.test.ts`
+- `src/lib/finance/expenses.ts`, `src/lib/finance/expenses.test.ts`
+- `src/app/api/finance/categories/route.ts`
+- `src/app/api/finance/income/route.ts`, `src/app/api/finance/income/reverse/route.ts`
+- `src/app/api/finance/expenses/route.ts`, `src/app/api/finance/expenses/reverse/route.ts`
+- `src/app/api/uploads/route.ts`
+- `src/messages/en.json`, `src/messages/gu.json`
+- `docs/IMPLEMENTATION_PLAN.md`, `docs/CHANGELOG.md`, `MEMORY.md`
+
+Tests Executed:
+- `npm run test`: 21 test files, 70 tests passed.
+- `npm run build`: Production build succeeded with 35 routes.
+
+Issues: None.
+
+Next Steps: Begin Phase 8 — Dashboards & Portals (Real-time Admin Dashboard, Member Dashboard, and responsive analytics components).
 
 ### Session 6 — Phase 6: Maintenance Payments, Advances & Receipts
 Date: 2026-10-26
