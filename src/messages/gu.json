@@ -151,5 +151,34 @@
     "cancelCharge": "ચાર્જ રદ કરો",
     "totalTargetFlats": "અસરગ્રસ્ત ફ્લેટ્સ",
     "totalReceivable": "કુલ વસૂલાત રકમ"
+  },
+  "payments": {
+    "title": "મેન્ટેનન્સ ચુકવણીઓ",
+    "recordTitle": "ચુકવણી નોંધો",
+    "recordSubtitle": "રોકડ, યુપીઆઈ, બેંક ટ્રાન્સફર અથવા ચેક દ્વારા મેળવેલ રકમ બિલો સામે ફાળવો.",
+    "flat": "ફ્લેટ પસંદ કરો",
+    "payerName": "ચુકવનારનું નામ",
+    "amount": "ચુકવણી રકમ",
+    "paymentDate": "ચુકવણી તારીખ",
+    "paymentMode": "ચુકવણી પદ્ધતિ",
+    "modes": {
+      "cash": "રોકડ",
+      "upi": "યુપીઆઈ (UPI)",
+      "bankTransfer": "બેંક ટ્રાન્સફર",
+      "cheque": "ચેક",
+      "other": "અન્ય"
+    },
+    "referenceNumber": "રેફરન્સ / ટ્રાન્ઝેક્શન નંબર",
+    "notes": "નોંધ / શેરો",
+    "allocations": "બિલ ફાળવણી",
+    "allocatePrompt": "બાકી રકમ સામે ચુકવણી ફાળવો",
+    "excessToAdvance": "વધારાની રકમ એડવાન્સ ક્રેડિટ તરીકે જમા થશે",
+    "submitPayment": "ચુકવણી નોંધો અને રસીદ બનાવો",
+    "reversal": "ચુકવણી રદ કરો (રીવર્સ)",
+    "reversalReason": "રદ કરવાનું કારણ",
+    "confirmReversal": "રદ કરવાની પુષ્ટિ કરો",
+    "advancesTitle": "એડવાન્સ મેન્ટેનન્સ ક્રેડિટ",
+    "applyAdvance": "એડવાન્સ ક્રેડિટ વાપરો",
+    "remainingCredit": "ઉપલબ્ધ એડવાન્સ રકમ"
   }
 }

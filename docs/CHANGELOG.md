@@ -53,10 +53,19 @@ All notable project changes should be documented here.
   - API endpoints: `/api/billing/generate`, `/api/billing/bills`, `/api/billing/jobs`, `/api/billing/rates`, `/api/billing/penalties`, `/api/billing/special-charges`, `/api/billing/special-charges/preview`, `/api/billing/special-charges/cancel`.
   - Comprehensive unit and integration test suite covering rates, bill generation, penalty calculations, grace periods, and special charges (59/59 tests passing).
   - English and Gujarati translation parity for billing, penalties, and special charges.
-  - Unit tests for ledger mutations, compensating reversals, idempotency checks, and reconciliation discrepancy detection.
+
+- Phase 6 Maintenance Payments & Advances:
+  - Authoritative payment posting engine (`src/lib/payments/service.ts`) supporting cash, UPI, bank transfer, and cheque with multi-bill manual allocation, partial payments, and advance credits.
+  - Concurrency-safe atomic sequential receipt number generator (`src/lib/payments/receipts.ts`) generating un-colliding yearly receipt numbers (`REC-{YYYY}-{00001}`).
+  - Advance maintenance credit management (`advance_credits`) and application engine (`applyAdvanceCredit`) reducing bill dues without creating duplicate cash ledger receipts.
+  - Reversal workflow (`reversePayment`) validating consumed advances, restoring bill/charge balances, cancelling receipts, and posting compensating `REVERSAL` financial ledger entries.
+  - Indian currency amount to words converter (`src/lib/formatting/words.ts`) supporting English and Gujarati.
+  - Bilingual A4 printable receipt view (`/[locale]/receipts/[receiptNumber]`) and API endpoint `/api/receipts/[receiptNumber]`.
+  - API endpoints: `/api/payments`, `/api/payments/advances`, `/api/payments/advances/apply`, `/api/payments/reverse`.
+  - Comprehensive unit tests covering receipt numbering, payment allocations, advance credit applications, and reversal guards (66/66 tests passing).
 
 ### Development Status
-Phase 1 (Foundation), Phase 2 (Authentication), Phase 3 (Society Setup) & Phase 4 (Financial Foundation) completed and verified. 39 automated unit tests passing across 10 test suites. Next.js production build passing with 17 static routes and dynamic API endpoints.
+Phases 1 through 6 completed and verified. 66 automated unit and integration tests passing across 18 test suites. Next.js production build passing with 29 pre-rendered routes, static pages, and dynamic endpoints.
 
 ## Changelog Rules
 

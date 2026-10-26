@@ -216,20 +216,56 @@ Build a professional, bilingual, mobile-first application for managing the maint
 - [x] Build setup wizard (6-step guided onboarding, Excel flat/member import, opening balances)
 - [x] Implement financial ledger (Integer paise engine, immutable entries, compensating reversals, idempotency, audit trail, reconciliation engine)
 - [x] Implement maintenance billing (Deterministic billing, rate snapshots, scheduled jobs, late penalties, special charges)
+- [x] Implement payments (Admin entry, multi-bill allocation, advance management, PDF receipts)
 
 ### Pending
 
 - [ ] Build Admin Portal
 - [ ] Build Member Portal
-- [ ] Implement payments (Admin entry, multi-bill allocation, advance management, PDF receipts)
 - [ ] Implement income and expenses
 - [ ] Implement reports (14 financial reports, FY April-March filters, Excel/PDF exports)
-- [ ] Implement PDF receipts (A4 bilingual PDF rendering)
 - [ ] Implement notices & in-app reminders
 - [ ] Complete comprehensive security and financial reconciliation testing
 - [ ] Deploy production application
 
 ## Development Session Notes
+
+### Session 6 — Phase 6: Maintenance Payments, Advances & Receipts
+Date: 2026-10-26
+
+Objective: Implement authoritative payment recording with multi-bill allocations, advance maintenance credits, sequential receipt numbering, compensating reversals, and bilingual printable PDF receipts.
+
+Completed:
+- Defined comprehensive payment models in `src/types/payment.ts` (`PaymentRecord`, `PaymentAllocationRecord`, `AdvanceCreditRecord`, `AdvanceApplicationRecord`, `ReceiptRecord`).
+- Built atomic sequential receipt number generator in `src/lib/payments/receipts.ts` ensuring collision-free yearly receipt numbers (`REC-{YYYY}-{00001}`).
+- Built authoritative payment service in `src/lib/payments/service.ts`:
+  - `postPayment`: Runs in transaction, validates allocations against bill balances, routes excess payments to `advance_credits`, updates target bills to `PARTIAL` or `PAID`, posts exact `RECEIPT` ledger inflow, and issues receipt.
+  - `applyAdvanceCredit`: Manually applies advance credits to target bills/charges without creating duplicate cash receipts.
+  - `reversePayment`: Validates consumed advance credits, restores target bill/charge balances, marks receipt `CANCELLED`, and posts compensating `REVERSAL` ledger entry.
+- Built Indian currency number to words utility (`src/lib/formatting/words.ts`) in English and Gujarati.
+- Built A4 printable receipt view (`/[locale]/receipts/[receiptNumber]`) and API endpoint `/api/receipts/[receiptNumber]` with IDOR member protection.
+- Built API route handlers: `/api/payments`, `/api/payments/advances`, `/api/payments/advances/apply`, `/api/payments/reverse`.
+- Added unit tests for sequential receipt numbers, payment allocations, advance applications, and reversal guards (66/66 tests passing).
+
+Files Changed:
+- `src/types/payment.ts`
+- `src/lib/payments/receipts.ts`, `src/lib/payments/receipts.test.ts`
+- `src/lib/payments/service.ts`, `src/lib/payments/service.test.ts`
+- `src/lib/formatting/words.ts`, `src/lib/formatting/words.test.ts`
+- `src/app/api/payments/route.ts`, `src/app/api/payments/reverse/route.ts`
+- `src/app/api/payments/advances/route.ts`, `src/app/api/payments/advances/apply/route.ts`
+- `src/app/api/receipts/[receiptNumber]/route.ts`
+- `src/app/[locale]/receipts/[receiptNumber]/page.tsx`
+- `src/messages/en.json`, `src/messages/gu.json`
+- `docs/IMPLEMENTATION_PLAN.md`, `docs/CHANGELOG.md`, `MEMORY.md`
+
+Tests Executed:
+- `npm run test`: 18 test files, 66 tests passed.
+- `npm run build`: Production build succeeded with 29 routes.
+
+Issues: None.
+
+Next Steps: Begin Phase 7 — Society Income & Expenses (Income categories, expense tracking, optional receipt/invoice attachments, and compensating reversal workflows).
 
 ### Session 5 — Phase 5: Maintenance Billing Engine
 Date: 2026-10-26

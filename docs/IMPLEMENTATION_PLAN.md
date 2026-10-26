@@ -61,14 +61,14 @@ Phase 1 (Foundation), Phase 2 (Authentication), Phase 3 (Society Setup) & Phase 
 
 ## Phase 6 — Payments
 
-- [ ] Payment entry interface
-- [ ] Manual bill allocation
-- [ ] Partial payments
-- [ ] Advance receipts
-- [ ] Advance applications
-- [ ] Payment reversals
-- [ ] Receipt numbering
-- [ ] PDF receipt generation
+- [x] Payment entry interface
+- [x] Manual bill allocation
+- [x] Partial payments
+- [x] Advance receipts
+- [x] Advance applications
+- [x] Payment reversals
+- [x] Receipt numbering
+- [x] PDF receipt generation
 
 ## Phase 7 — Income and Expenses
 

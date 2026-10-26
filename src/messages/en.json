@@ -151,5 +151,34 @@
     "cancelCharge": "Cancel Charge",
     "totalTargetFlats": "Affected Flats",
     "totalReceivable": "Total Receivable"
+  },
+  "payments": {
+    "title": "Maintenance Payments",
+    "recordTitle": "Record Payment",
+    "recordSubtitle": "Record cash, UPI, bank transfer, or cheque maintenance payments with multi-bill allocations.",
+    "flat": "Select Flat",
+    "payerName": "Payer Name",
+    "amount": "Payment Amount",
+    "paymentDate": "Payment Date",
+    "paymentMode": "Payment Mode",
+    "modes": {
+      "cash": "Cash",
+      "upi": "UPI",
+      "bankTransfer": "Bank Transfer",
+      "cheque": "Cheque",
+      "other": "Other"
+    },
+    "referenceNumber": "Reference / Transaction ID",
+    "notes": "Notes / Remarks",
+    "allocations": "Bill Allocations",
+    "allocatePrompt": "Allocate payment against outstanding dues",
+    "excessToAdvance": "Excess amount will be saved as advance maintenance credit",
+    "submitPayment": "Record Payment & Issue Receipt",
+    "reversal": "Reverse Payment",
+    "reversalReason": "Reason for Reversal",
+    "confirmReversal": "Confirm Reversal",
+    "advancesTitle": "Advance Maintenance Credits",
+    "applyAdvance": "Apply Advance Credit",
+    "remainingCredit": "Available Advance Credit"
   }
 }
