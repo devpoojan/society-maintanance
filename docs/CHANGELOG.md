@@ -28,8 +28,15 @@ All notable project changes should be documented here.
   - Initial Administrator provisioning CLI script (`scripts/bootstrap-admin.ts` / `npm run bootstrap:admin`).
   - Unit tests for phone normalization, auth validation schemas, and admin self-disable/last-admin safeguards.
 
+- Phase 3 Society Setup & Flat Management:
+  - 6-step guided onboarding Setup Wizard (`/[locale]/setup`) covering Society Info, Wings/Blocks, Maintenance Categories & Rates, Flats & Members, Opening Funds, Billing Rules, and Activation Review.
+  - Excel template generator (`generateFlatImportTemplate`) and live import parser (`parseFlatImportFile`) using `xlsx` with row-by-row error detection for duplicates, missing numbers, and category mismatches.
+  - API Route Handlers: `/api/flats/template`, `/api/flats/import-preview`, `/api/society/config`, `/api/society/setup`.
+  - Atomic society setup execution engine in `src/lib/society/service.ts` committing `society_settings/config`, blocks, categories, flats, ownerships, baseline opening dues bills, opening ledger entry, and financial summaries.
+  - Unit tests for Excel template generation, parser validation error handling, and setup idempotency guard.
+
 ### Development Status
-Phase 1 (Foundation) & Phase 2 (Authentication) completed and verified. 24 automated unit tests passing across 5 test suites. Next.js production build passing.
+Phase 1 (Foundation), Phase 2 (Authentication) & Phase 3 (Society Setup) completed and verified. 29 automated unit tests passing across 7 test suites. Next.js production build passing with 16 pre-rendered static routes and dynamic API endpoints.
 
 ## Changelog Rules
 

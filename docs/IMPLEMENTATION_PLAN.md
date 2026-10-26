@@ -2,7 +2,7 @@
 
 ## Project Status
 
-Phase 1 (Foundation) & Phase 2 (Authentication) complete and verified. Phase 3 pending.
+Phase 1 (Foundation), Phase 2 (Authentication) & Phase 3 (Society Setup) complete and verified. Phase 4 pending.
 
 ## Phase 1 — Foundation
 
@@ -28,16 +28,16 @@ Phase 1 (Foundation) & Phase 2 (Authentication) complete and verified. Phase 3 p
 
 ## Phase 3 — Society Setup
 
-- [ ] Build setup wizard
-- [ ] Society information
-- [ ] Block management
-- [ ] Maintenance categories
-- [ ] Flat creation
-- [ ] Member creation
-- [ ] Excel import
-- [ ] Opening balances
-- [ ] Billing settings
-- [ ] Review and activation
+- [x] Build setup wizard
+- [x] Society information
+- [x] Block management
+- [x] Maintenance categories
+- [x] Flat creation
+- [x] Member creation
+- [x] Excel import
+- [x] Opening balances
+- [x] Billing settings
+- [x] Review and activation
 
 ## Phase 4 — Financial Foundation
 

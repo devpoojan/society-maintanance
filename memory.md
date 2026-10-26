@@ -213,10 +213,10 @@ Build a professional, bilingual, mobile-first application for managing the maint
 - [x] Configure PWA (manifest.json, icon.svg)
 - [x] Establish testing framework (Vitest, currency math tests, i18n parity tests)
 - [x] Implement authentication (Mobile + Password identity mapping, custom claims, RBAC route middleware, Admin safeguards)
+- [x] Build setup wizard (6-step guided onboarding, Excel flat/member import, opening balances)
 
 ### Pending
 
-- [ ] Build setup wizard (6-step guided onboarding, Excel flat/member import)
 - [ ] Build Admin Portal
 - [ ] Build Member Portal
 - [ ] Implement financial ledger (Integer paise engine, immutable entries, reversals)
@@ -230,6 +230,35 @@ Build a professional, bilingual, mobile-first application for managing the maint
 - [ ] Deploy production application
 
 ## Development Session Notes
+
+### Session 3 — Phase 3: Society Setup & Flat Management
+Date: 2026-10-26
+
+Objective: Implement the 6-step guided setup wizard, Excel template generator & import parser, atomic setup execution engine, and opening financial records initialization.
+
+Completed:
+- Created society models and TypeScript definitions in `src/types/society.ts` (`SocietyConfig`, `Block`, `MaintenanceCategory`, `FlatRecord`, `ExcelImportRow`).
+- Implemented Excel template generator (`generateFlatImportTemplate`) and file parser (`parseFlatImportFile`) using `xlsx` with row-level validation for duplicates, missing fields, category matches, and invalid mobile numbers.
+- Built atomic society setup execution service (`executeSocietySetup`) in `src/lib/society/service.ts`, enforcing setup idempotency and creating config, blocks, categories, initial rates, flats, ownerships, baseline opening dues bills, opening ledger entry, and financial summaries.
+- Implemented API Route Handlers: `/api/flats/template`, `/api/flats/import-preview`, `/api/society/config`, `/api/society/setup`.
+- Built 6-step guided Setup Wizard (`src/app/[locale]/setup/page.tsx`) with real-time balance calculations, step-by-step validation, and activation review.
+- Added automated unit tests for Excel template generation, parser error reporting, and setup idempotency guard (29/29 tests passing).
+
+Files Changed:
+- `src/types/society.ts`, `src/lib/society/excel.ts`, `src/lib/society/excel.test.ts`
+- `src/lib/society/service.ts`, `src/lib/society/service.test.ts`
+- `src/app/api/flats/template/route.ts`, `src/app/api/flats/import-preview/route.ts`
+- `src/app/api/society/config/route.ts`, `src/app/api/society/setup/route.ts`
+- `src/app/[locale]/setup/page.tsx`
+- `docs/IMPLEMENTATION_PLAN.md`, `docs/CHANGELOG.md`, `memory.md`
+
+Tests Executed:
+- `npm run test`: 7 test files, 29 tests passed.
+- `npm run build`: Production build succeeded with 16 pre-rendered routes and dynamic API endpoints.
+
+Issues: None.
+
+Next Steps: Begin Phase 4 — Financial Foundation & Ledger (Paise math utilities, immutable ledger model, transaction service, idempotency key checks, audit logging, and financial summaries).
 
 ### Session 2 — Phase 2: Authentication & Authorization
 Date: 2026-10-26
