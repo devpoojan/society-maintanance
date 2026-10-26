@@ -57,6 +57,14 @@ export function subtractPaise(total: Paise, minus: Paise): Paise {
 }
 
 /**
+ * Safe integer multiplication for paise with a count or factor.
+ */
+export function multiplyPaise(amount: Paise, factor: number): Paise {
+  if (!amount || !factor) return 0;
+  return Math.round(amount * factor);
+}
+
+/**
  * Calculates a percentage rate on an integer paise amount with deterministic rounding.
  * Example: 2% on 125500 paise (₹1,255.00) = 2510 paise (₹25.10)
  */

@@ -35,8 +35,28 @@ All notable project changes should be documented here.
   - Atomic society setup execution engine in `src/lib/society/service.ts` committing `society_settings/config`, blocks, categories, flats, ownerships, baseline opening dues bills, opening ledger entry, and financial summaries.
   - Unit tests for Excel template generation, parser validation error handling, and setup idempotency guard.
 
+- Phase 4 Financial Foundation & Ledger:
+  - Immutable financial ledger data model and transaction service in `src/lib/finance/ledger.ts` supporting `OPENING`, `RECEIPT`, `PAYMENT`, `ADJUSTMENT`, and `REVERSAL` entries with signed integer paise amounts.
+  - Compensating reversal transaction workflow (`postReversalEntryInTransaction`) strictly enforcing reversal idempotency (preventing duplicate reversals or reversing reversal entries).
+  - Derived summary aggregation engine (`financial_summaries/main`) maintaining synchronized available balance, collections, expenses, and dues.
+  - Transaction-bound idempotency key service (`src/lib/finance/idempotency.ts`) preventing duplicate transaction execution.
+  - Immutable audit logging utility (`src/lib/finance/audit.ts`) capturing actor, action, previous/new snapshots, and timestamps.
+  - Authoritative reconciliation routine (`runFinancialReconciliation`) and automated self-repair engine (`repairFinancialSummaryFromLedger`) in `src/lib/finance/reconciliation.ts`.
+  - API endpoint `/api/finance/reconciliation` for admin-triggered financial audits and ledger repairs.
+
+- Phase 5 Maintenance Billing:
+  - Deterministic monthly bill generation engine (`src/lib/billing/generator.ts`) generating unique `BILL_{flatId}_{billingPeriod}` records with idempotency, batching, and error tracking.
+  - Category maintenance rate history service (`src/lib/billing/rates.ts`) protecting historical bills from retroactive changes while tracking all rate revisions.
+  - Asia/Kolkata date and calendar utilities (`src/lib/billing/dates.ts`) handling month boundaries, leap years, and grace period calculations.
+  - Configurable late penalty assessment engine (`src/lib/billing/penalties.ts`) supporting fixed or percentage calculations with grace period enforcement, bill balance updates, and duplicate penalty prevention (`PENALTY_{billId}_{period}`).
+  - Special charges module (`src/lib/billing/charges.ts`) supporting targeting ('ALL', 'BLOCK', 'FLAT'), preview impact calculations, individual flat assessments, and safe cancellation guards.
+  - API endpoints: `/api/billing/generate`, `/api/billing/bills`, `/api/billing/jobs`, `/api/billing/rates`, `/api/billing/penalties`, `/api/billing/special-charges`, `/api/billing/special-charges/preview`, `/api/billing/special-charges/cancel`.
+  - Comprehensive unit and integration test suite covering rates, bill generation, penalty calculations, grace periods, and special charges (59/59 tests passing).
+  - English and Gujarati translation parity for billing, penalties, and special charges.
+  - Unit tests for ledger mutations, compensating reversals, idempotency checks, and reconciliation discrepancy detection.
+
 ### Development Status
-Phase 1 (Foundation), Phase 2 (Authentication) & Phase 3 (Society Setup) completed and verified. 29 automated unit tests passing across 7 test suites. Next.js production build passing with 16 pre-rendered static routes and dynamic API endpoints.
+Phase 1 (Foundation), Phase 2 (Authentication), Phase 3 (Society Setup) & Phase 4 (Financial Foundation) completed and verified. 39 automated unit tests passing across 10 test suites. Next.js production build passing with 17 static routes and dynamic API endpoints.
 
 ## Changelog Rules
 

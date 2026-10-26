@@ -5,6 +5,7 @@ import {
   formatCurrency,
   addPaise,
   subtractPaise,
+  multiplyPaise,
   calculatePercentagePaise,
 } from './currency';
 
@@ -38,6 +39,12 @@ describe('Currency & Paise Utilities', () => {
   it('performs exact subtraction of paise', () => {
     expect(subtractPaise(100000, 25000)).toBe(75000);
     expect(subtractPaise(50000, 50000)).toBe(0);
+  });
+
+  it('performs exact multiplication of paise', () => {
+    expect(multiplyPaise(50000, 3)).toBe(150000);
+    expect(multiplyPaise(125050, 0)).toBe(0);
+    expect(multiplyPaise(0, 10)).toBe(0);
   });
 
   it('calculates percentage rate on paise with round-half-up convention', () => {

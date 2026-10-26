@@ -214,14 +214,14 @@ Build a professional, bilingual, mobile-first application for managing the maint
 - [x] Establish testing framework (Vitest, currency math tests, i18n parity tests)
 - [x] Implement authentication (Mobile + Password identity mapping, custom claims, RBAC route middleware, Admin safeguards)
 - [x] Build setup wizard (6-step guided onboarding, Excel flat/member import, opening balances)
+- [x] Implement financial ledger (Integer paise engine, immutable entries, compensating reversals, idempotency, audit trail, reconciliation engine)
+- [x] Implement maintenance billing (Deterministic billing, rate snapshots, scheduled jobs, late penalties, special charges)
 
 ### Pending
 
 - [ ] Build Admin Portal
 - [ ] Build Member Portal
-- [ ] Implement financial ledger (Integer paise engine, immutable entries, reversals)
-- [ ] Implement maintenance billing (Deterministic billing, scheduled jobs, late penalties)
-- [ ] Implement payments (Admin entry, multi-bill allocation, advance management)
+- [ ] Implement payments (Admin entry, multi-bill allocation, advance management, PDF receipts)
 - [ ] Implement income and expenses
 - [ ] Implement reports (14 financial reports, FY April-March filters, Excel/PDF exports)
 - [ ] Implement PDF receipts (A4 bilingual PDF rendering)
@@ -230,6 +230,78 @@ Build a professional, bilingual, mobile-first application for managing the maint
 - [ ] Deploy production application
 
 ## Development Session Notes
+
+### Session 5 — Phase 5: Maintenance Billing Engine
+Date: 2026-10-26
+
+Objective: Implement deterministic monthly maintenance billing, category rate history, Asia/Kolkata date calculations, configurable late penalties, and special charges.
+
+Completed:
+- Defined comprehensive billing data models in `src/types/billing.ts` (`MaintenanceBill`, `BillingJob`, `MaintenanceRate`, `LatePenaltyAssessment`, `SpecialCharge`, `SpecialChargeAssessment`, `SpecialChargePreviewResult`).
+- Built Asia/Kolkata calendar utility in `src/lib/billing/dates.ts` handling month bounds, shorter months (Feb 28/29), due date rollover across month/year boundaries, and grace period calculations.
+- Built rate history service in `src/lib/billing/rates.ts` guaranteeing historical rate immutability (historical bills are never recalculated when category rates change).
+- Built deterministic monthly bill generation engine in `src/lib/billing/generator.ts` with unique billing keys (`BILL_{flatId}_{billingPeriod}`), idempotent reruns (skipping existing bills), rate snapshots, and job history tracking (`billing_jobs`).
+- Built configurable late penalty assessment engine in `src/lib/billing/penalties.ts` supporting fixed or percentage calculations, grace period enforcement, bill balance/status updates, and duplicate penalty prevention (`PENALTY_{billId}_{period}`).
+- Built special charges engine in `src/lib/billing/charges.ts` supporting targeting scopes ('ALL', 'BLOCK', 'FLAT'), impact preview, individual flat assessments, and safe cancellation guards.
+- Built API route handlers: `/api/billing/generate`, `/api/billing/bills` (with IDOR protection for members), `/api/billing/jobs`, `/api/billing/rates`, `/api/billing/penalties`, `/api/billing/special-charges`, `/api/billing/special-charges/preview`, `/api/billing/special-charges/cancel`.
+- Added server auth helper `src/lib/auth/server.ts` for authenticated user and admin role verification.
+- Updated `src/messages/en.json` and `src/messages/gu.json` with 100% key parity for billing, penalties, and special charges.
+- Added comprehensive unit tests for dates, rates, generator idempotency, penalty assessments, and special charges (59/59 tests passing).
+
+Files Changed:
+- `src/types/billing.ts`
+- `src/lib/billing/dates.ts`, `src/lib/billing/dates.test.ts`
+- `src/lib/billing/rates.ts`, `src/lib/billing/rates.test.ts`
+- `src/lib/billing/generator.ts`, `src/lib/billing/generator.test.ts`
+- `src/lib/billing/penalties.ts`, `src/lib/billing/penalties.test.ts`
+- `src/lib/billing/charges.ts`, `src/lib/billing/charges.test.ts`
+- `src/lib/formatting/currency.ts`, `src/lib/formatting/currency.test.ts`
+- `src/lib/auth/server.ts`
+- `src/app/api/billing/generate/route.ts`, `src/app/api/billing/bills/route.ts`, `src/app/api/billing/jobs/route.ts`
+- `src/app/api/billing/rates/route.ts`, `src/app/api/billing/penalties/route.ts`
+- `src/app/api/billing/special-charges/route.ts`, `src/app/api/billing/special-charges/preview/route.ts`, `src/app/api/billing/special-charges/cancel/route.ts`
+- `src/messages/en.json`, `src/messages/gu.json`
+- `docs/IMPLEMENTATION_PLAN.md`, `docs/CHANGELOG.md`, `MEMORY.md`
+
+Tests Executed:
+- `npm run test`: 15 test files, 59 tests passed.
+- `npm run build`: Production build succeeded with 25 routes.
+
+Issues: None.
+
+Next Steps: Begin Phase 6 — Payments (Payment recording modal, multi-bill manual allocation, partial payments, advance credits & application, payment reversals, sequential receipt numbering).
+
+### Session 4 — Phase 4: Financial Foundation & Ledger
+Date: 2026-10-26
+
+Objective: Implement the immutable financial ledger, transaction-bound idempotency checks, compensating reversals, audit logging, and reconciliation engine.
+
+Completed:
+- Defined comprehensive financial models in `src/types/finance.ts` (`LedgerEntry`, `IdempotencyRecord`, `AuditLogEntry`, `FinancialSummary`, `ReconciliationReport`).
+- Built core ledger service in `src/lib/finance/ledger.ts`:
+  - `postLedgerEntryInTransaction` with strict integer paise math and synchronous summary projection updates.
+  - `postReversalEntryInTransaction` enforcing reversal idempotency (preventing duplicate reversals or reversing reversal entries).
+- Built idempotency manager in `src/lib/finance/idempotency.ts` preventing duplicate payment or financial executions.
+- Built audit logging utility in `src/lib/finance/audit.ts` capturing actor, action, previous/new value snapshots, and timestamps.
+- Implemented authoritative reconciliation engine (`runFinancialReconciliation`) and automated ledger-based summary repair (`repairFinancialSummaryFromLedger`) in `src/lib/finance/reconciliation.ts`.
+- Created admin API route `/api/finance/reconciliation` for on-demand audits and ledger repairs.
+- Added comprehensive unit tests for ledger mutations, compensating reversals, idempotency checks, and reconciliation discrepancy detection (39/39 tests passing).
+
+Files Changed:
+- `src/types/finance.ts`, `src/lib/finance/ledger.ts`, `src/lib/finance/ledger.test.ts`
+- `src/lib/finance/idempotency.ts`, `src/lib/finance/idempotency.test.ts`
+- `src/lib/finance/audit.ts`
+- `src/lib/finance/reconciliation.ts`, `src/lib/finance/reconciliation.test.ts`
+- `src/app/api/finance/reconciliation/route.ts`
+- `docs/IMPLEMENTATION_PLAN.md`, `docs/CHANGELOG.md`, `memory.md`
+
+Tests Executed:
+- `npm run test`: 10 test files, 39 tests passed.
+- `npm run build`: Production build succeeded with 17 static routes and dynamic API endpoints.
+
+Issues: None.
+
+Next Steps: Begin Phase 5 — Maintenance Billing (Maintenance rate history, deterministic monthly billing, scheduled jobs, late penalties, special charges).
 
 ### Session 3 — Phase 3: Society Setup & Flat Management
 Date: 2026-10-26
