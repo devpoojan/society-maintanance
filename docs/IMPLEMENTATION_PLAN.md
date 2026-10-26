@@ -1,0 +1,140 @@
+# IMPLEMENTATION_PLAN.md — Development Roadmap
+
+## Project Status
+
+Phase 1 (Foundation) complete and verified. Phase 2 pending.
+
+## Phase 1 — Foundation
+
+- [x] Initialize Next.js project
+- [x] Configure TypeScript
+- [x] Configure Tailwind CSS
+- [x] Install shadcn/ui
+- [x] Configure Firebase
+- [x] Configure environment variables
+- [x] Create shared design system
+- [x] Configure English/Gujarati localization
+- [x] Configure PWA
+
+## Phase 2 — Authentication
+
+- [ ] Implement Firebase Authentication
+- [ ] Implement secure mobile login mapping
+- [ ] Implement Admin authentication
+- [ ] Implement Member authentication
+- [ ] Implement account status checks
+- [ ] Implement role-based route protection
+- [ ] Implement secure password recovery
+
+## Phase 3 — Society Setup
+
+- [ ] Build setup wizard
+- [ ] Society information
+- [ ] Block management
+- [ ] Maintenance categories
+- [ ] Flat creation
+- [ ] Member creation
+- [ ] Excel import
+- [ ] Opening balances
+- [ ] Billing settings
+- [ ] Review and activation
+
+## Phase 4 — Financial Foundation
+
+- [ ] Define financial ledger model
+- [ ] Implement monetary utilities
+- [ ] Implement transaction service
+- [ ] Implement idempotency
+- [ ] Implement audit logging
+- [ ] Implement financial summaries
+- [ ] Implement reconciliation tests
+
+## Phase 5 — Maintenance Billing
+
+- [ ] Maintenance rate history
+- [ ] Monthly bill generation
+- [ ] Scheduled billing
+- [ ] Duplicate prevention
+- [ ] Outstanding balance calculations
+- [ ] Late penalties
+- [ ] Special charges
+
+## Phase 6 — Payments
+
+- [ ] Payment entry interface
+- [ ] Manual bill allocation
+- [ ] Partial payments
+- [ ] Advance receipts
+- [ ] Advance applications
+- [ ] Payment reversals
+- [ ] Receipt numbering
+- [ ] PDF receipt generation
+
+## Phase 7 — Income and Expenses
+
+- [ ] Income categories
+- [ ] Other income entry
+- [ ] Expense categories
+- [ ] Detailed expense entry
+- [ ] File uploads
+- [ ] Reversal workflows
+
+## Phase 8 — Dashboards
+
+- [ ] Real-time Admin Dashboard
+- [ ] Financial charts
+- [ ] Member Dashboard
+- [ ] Payment history
+- [ ] Maintenance timeline
+- [ ] Advance balance display
+
+## Phase 9 — Reports
+
+- [ ] Financial year filters
+- [ ] Maintenance reports
+- [ ] Income reports
+- [ ] Expense reports
+- [ ] Outstanding dues reports
+- [ ] Excel export
+- [ ] PDF export
+
+## Phase 10 — Notices
+
+- [ ] Notice creation
+- [ ] Notice publishing
+- [ ] Notice archive
+- [ ] Member notice board
+- [ ] In-app maintenance reminders
+
+## Phase 11 — Testing
+
+- [ ] Unit tests
+- [ ] Integration tests
+- [ ] Firestore Security Rules tests
+- [ ] Financial reconciliation tests
+- [ ] Concurrent payment tests
+- [ ] Gujarati localization tests
+- [ ] Mobile responsiveness tests
+- [ ] PWA tests
+
+## Phase 12 — Deployment
+
+- [ ] Production Firebase project
+- [ ] Production environment configuration
+- [ ] Deploy indexes and security rules
+- [ ] Deploy Cloud Functions
+- [ ] Deploy frontend
+- [ ] Configure domain and HTTPS
+- [ ] Perform production smoke tests
+
+## Development Rules
+
+Complete each phase before marking it finished.
+
+Do not skip critical financial tests.
+
+Update MEMORY.md after significant milestones.
+
+Update CHANGELOG.md after meaningful changes.
+
+Do not mark tasks complete without verifying implementation.

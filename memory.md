@@ -1,0 +1,280 @@
+# MEMORY.md — Project Context and Development Memory
+
+## Project Name
+
+Society Maintenance & Expense Management System
+
+## Current Status
+
+Planning completed.
+
+Core product requirements finalized.
+
+Development implementation not yet started.
+
+PRD Version: 1.0
+
+## Project Purpose
+
+Build a professional, bilingual, mobile-first application for managing the maintenance and financial records of one residential society.
+
+## Confirmed Product Decisions
+
+### Scope
+
+- Single society only.
+- No multi-society SaaS functionality.
+- Responsive web application.
+- Installable PWA.
+- Online-first operation.
+
+### Roles
+
+- Multiple Admins.
+- All Admins have equal management permissions.
+- Any Admin can create or disable another Admin.
+- At least one active Admin must always remain.
+- Flat owners have Member Portal access.
+- No separate tenant accounts.
+
+### Member Access
+
+- Members see only their own flats.
+- Members cannot see society-wide financial reports.
+- Members can view maintenance, dues, advances, payments, and receipts.
+- Members can edit permitted profile details.
+- Mobile number changes require verification.
+- One owner can have multiple flats.
+
+### Authentication
+
+- Mobile number + password login.
+- Secure Firebase Authentication integration.
+- Persistent authenticated sessions.
+- Role-based access control.
+
+### Society Structure
+
+- Flexible blocks/wings.
+- Admin can enable or disable wings.
+- Multiple flat categories.
+- Category-based maintenance rates.
+- Manual flat creation and Excel import.
+
+### Maintenance
+
+- Monthly billing only.
+- Automatic bill generation.
+- Admin-configurable billing day.
+- Admin-configurable due date.
+- Maintenance based on flat category.
+- Historical bills preserve original rates.
+- Duplicate bills prohibited.
+
+### Payments
+
+- Manual Admin payment entry only.
+- No payment gateway.
+- No member payment submission.
+- Admin selects which bills receive payment.
+- Partial payments supported.
+- Advance payments supported.
+- Advance credit application requires Admin selection.
+- PDF receipts generated for confirmed payments.
+
+### Penalties
+
+- Admin-configurable.
+- Can be enabled or disabled.
+- Fixed or percentage-based.
+- Grace period supported.
+- Duplicate penalties prohibited.
+
+### Extra Charges
+
+- One-time special charges.
+- Can target all flats, selected wings, or selected flats.
+- Separate from monthly maintenance.
+
+### Financial Management
+
+- Maintenance income.
+- Other income categories.
+- Detailed expense tracking.
+- Optional expense attachments.
+- Combined cash and bank balance.
+- Opening cash and bank values entered separately.
+- Previous pending dues supported.
+- Financial corrections use reversals.
+- Complete audit history.
+
+### Reports
+
+- Advanced analytics.
+- Financial charts.
+- Flat-wise outstanding dues.
+- Category-wise expenses.
+- Indian financial year: April–March.
+- Excel and PDF reports.
+- Manual Excel export backup.
+
+### Member Dashboard
+
+- Detailed dashboard.
+- Maintenance timeline.
+- Paid/unpaid status.
+- Payment history.
+- Advance balances.
+- Extra charges.
+- Penalties.
+- PDF receipts.
+
+### Notices
+
+- Basic notice board.
+- Admin publishes notices.
+- Members view published notices.
+- In-app maintenance reminders.
+- No WhatsApp, SMS, or email reminders.
+
+### Design
+
+- Professional SaaS UI.
+- White/light-grey background.
+- Blue accent.
+- Clean cards.
+- Responsive charts.
+- Mobile-first.
+- English and Gujarati.
+- Smooth, subtle animations.
+
+### Setup
+
+- Initial setup wizard.
+- Society information.
+- Blocks and flats.
+- Member import.
+- Opening balances.
+- Billing configuration.
+- Review and activation.
+
+### Data
+
+- Firebase Cloud Firestore.
+- Real-time dashboard updates.
+- Secure Cloud Functions for financial writes.
+- Immutable ledger.
+- Audit logs.
+- Firebase Cloud Storage for files.
+
+## Important Accounting Decisions
+
+1. Financial amounts use integer paise.
+2. Posted financial transactions are immutable.
+3. Corrections use reversing entries.
+4. Advance payments increase available funds when received.
+5. Applying advance credit does not increase funds again.
+6. Opening dues are not opening cash.
+7. Admins manually allocate payments to bills.
+8. Advance credits are not automatically applied to future bills.
+9. Monthly billing must be idempotent.
+10. Financial summaries must reconcile with the ledger.
+
+## Explicitly Excluded Features
+
+- Multi-society support
+- Tenant portal
+- Online payment gateway
+- Member payment requests
+- WhatsApp reminders
+- SMS reminders
+- Email reminders
+- Complaint management
+- Visitor management
+- Parking management
+- Facility booking
+- Recurring expense automation
+- Separate cash/bank account ledgers
+- Offline financial posting
+- Automatic daily database backup
+
+## Current Implementation Progress
+
+### Completed
+
+- [x] Product requirements finalized
+- [x] Core architecture selected
+- [x] Technology stack selected
+- [x] Initial PRD prepared
+- [x] Initialize Next.js project (Next.js 16, React 19, TypeScript strict)
+- [x] Build design system (Tailwind CSS v4 with professional SaaS palette, shadcn/ui components)
+- [x] Implement localization (next-intl bilingual routing, en.json, gu.json, LanguageSwitcher)
+- [x] Configure Firebase (Client SDK & Admin SDK singletons, .env.example)
+- [x] Configure PWA (manifest.json, icon.svg)
+- [x] Establish testing framework (Vitest, currency math tests, i18n parity tests)
+
+### Pending
+
+- [ ] Implement authentication (Mobile + Password identity mapping, custom claims, RBAC)
+- [ ] Build setup wizard (6-step guided onboarding, Excel flat/member import)
+- [ ] Build Admin Portal
+- [ ] Build Member Portal
+- [ ] Implement financial ledger (Integer paise engine, immutable entries, reversals)
+- [ ] Implement maintenance billing (Deterministic billing, scheduled jobs, late penalties)
+- [ ] Implement payments (Admin entry, multi-bill allocation, advance management)
+- [ ] Implement income and expenses
+- [ ] Implement reports (14 financial reports, FY April-March filters, Excel/PDF exports)
+- [ ] Implement PDF receipts (A4 bilingual PDF rendering)
+- [ ] Implement notices & in-app reminders
+- [ ] Complete comprehensive security and financial reconciliation testing
+- [ ] Deploy production application
+
+## Development Session Notes
+
+### Session 1 — Phase 1: Project Foundation & Architecture
+Date: 2026-10-26
+
+Objective: Initialize Next.js 16, TypeScript, Tailwind CSS, shadcn/ui, Firebase client/admin singletons, next-intl English/Gujarati localization, PWA configuration, and automated test suite.
+
+Completed:
+- Analyzed all PRD and architectural documentation; resolved backend transport and auth mapping policies.
+- Initialized Next.js project with App Router, strict TypeScript, and Tailwind CSS v4.
+- Calibrated SaaS design palette (Primary: #2563EB, Background: #F8FAFC, Surface: #FFFFFF, Border: #E2E8F0) in `src/app/globals.css`.
+- Installed and configured 13 core shadcn/ui components (button, card, input, dialog, select, table, badge, tabs, sonner, dropdown-menu, avatar, separator, label, checkbox).
+- Configured `next-intl` with locale prefix routing (`/[locale]`), middleware, message dictionaries (`en.json`, `gu.json`), and interactive `LanguageSwitcher`.
+- Configured Firebase Client SDK (`src/lib/firebase/client.ts`) and Firebase Admin SDK (`src/lib/firebase/admin.ts`).
+- Created PWA `manifest.json` and SVG application icon.
+- Implemented integer paise currency utilities (`src/lib/formatting/currency.ts`).
+- Configured Vitest test runner; wrote and executed unit tests for currency math and 100% key parity between English and Gujarati message bundles.
+
+Files Changed:
+- `package.json`, `package-lock.json`, `tsconfig.json`, `next.config.ts`, `vitest.config.mts`
+- `src/middleware.ts`, `src/i18n/routing.ts`, `src/i18n/request.ts`
+- `src/messages/en.json`, `src/messages/gu.json`
+- `src/app/globals.css`, `src/app/[locale]/layout.tsx`, `src/app/[locale]/page.tsx`
+- `src/components/shared/LanguageSwitcher.tsx`, `src/components/ui/*`
+- `src/lib/firebase/config.ts`, `src/lib/firebase/client.ts`, `src/lib/firebase/admin.ts`
+- `src/lib/formatting/currency.ts`, `src/lib/formatting/currency.test.ts`
+- `src/test/setup.ts`, `src/test/i18n.test.ts`
+- `public/manifest.json`, `public/icons/icon.svg`, `.env.example`
+- `docs/IMPLEMENTATION_PLAN.md`, `docs/CHANGELOG.md`, `memory.md`
+
+Tests Executed:
+- `npm run test`: 2 test files, 8 tests passed (currency math, i18n parity).
+- `npm run build`: Production build succeeded with static page generation for `/en` and `/gu`.
+- Verified HTTP endpoints `http://localhost:3000/` and `/gu` rendering clean localized content.
+
+Issues: None. All foundation requirements verified.
+
+Next Steps: Begin Phase 2 — Authentication (Mobile + password identity mapping, custom claims, RBAC middleware, and Admin/Member session management).
+
+## Memory Maintenance Rules
+
+- Keep this file concise.
+- Record actual progress, not planned progress.
+- Never mark incomplete tasks complete.
+- Preserve finalized product decisions.
+- Do not store secrets or passwords.
+- Do not copy entire source files into memory.
+- Link to detailed documentation where appropriate.
+- Update after significant milestones.
