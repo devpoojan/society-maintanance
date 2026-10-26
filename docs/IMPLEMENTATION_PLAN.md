@@ -81,12 +81,12 @@ Phase 1 (Foundation), Phase 2 (Authentication), Phase 3 (Society Setup) & Phase 
 
 ## Phase 8 — Dashboards
 
-- [ ] Real-time Admin Dashboard
-- [ ] Financial charts
-- [ ] Member Dashboard
-- [ ] Payment history
-- [ ] Maintenance timeline
-- [ ] Advance balance display
+- [x] Real-time Admin Dashboard
+- [x] Financial charts
+- [x] Member Dashboard
+- [x] Payment history
+- [x] Maintenance timeline
+- [x] Advance balance display
 
 ## Phase 9 — Reports
 

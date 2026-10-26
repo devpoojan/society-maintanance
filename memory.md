@@ -230,6 +230,37 @@ Build a professional, bilingual, mobile-first application for managing the maint
 
 ## Development Session Notes
 
+### Session 8 — Phase 8: Dashboards & Portals
+Date: 2026-10-26
+
+Objective: Implement real-time Admin and Member dashboards with financial KPI cards, Recharts visualizations, interactive billing triggers, and multi-flat member portal with timeline and receipts.
+
+Completed:
+- Built Admin Dashboard API (`/api/dashboard/admin`) aggregating real-time KPI metrics (available balance, total collected, outstanding dues, total expenses, active flats, member count), 6-month cash flow trends, category expense distribution, and recent payment feeds.
+- Built Member Dashboard API (`/api/dashboard/member`) with multi-flat switcher support and personal financial metrics (outstanding dues, advance balance, timeline, payments, special charges).
+- Created shared navigation shell component (`src/components/layout/AppNavbar.tsx`) featuring bilingual switcher and auth session info.
+- Built interactive Admin Dashboard (`/[locale]/admin/dashboard`) with 6 KPI cards, Recharts area/bar charts, and manual billing run trigger.
+- Built interactive Member Dashboard (`/[locale]/member/dashboard`) with multi-flat switcher and tabbed views for bills timeline, payment receipts, and special charges.
+- Updated homepage (`/[locale]/page.tsx`) with direct links to Admin and Member dashboards.
+- Verified TypeScript compilation and static page generation for all routes.
+
+Files Changed:
+- `src/app/api/dashboard/admin/route.ts`
+- `src/app/api/dashboard/member/route.ts`
+- `src/components/layout/AppNavbar.tsx`
+- `src/app/[locale]/admin/dashboard/page.tsx`
+- `src/app/[locale]/member/dashboard/page.tsx`
+- `src/app/[locale]/page.tsx`
+- `docs/IMPLEMENTATION_PLAN.md`, `docs/CHANGELOG.md`, `MEMORY.md`
+
+Tests Executed:
+- `npm run test`: 21 test files, 70 tests passed.
+- `npm run build`: Production build succeeded with 41 routes.
+
+Issues: None.
+
+Next Steps: Begin Phase 9 — Reports & Excel/PDF Exports (Indian Financial Year filters, Maintenance collection, category expenses, flat dues, and Excel/PDF generators).
+
 ### Session 7 — Phase 7: Society Income & Expenses
 Date: 2026-10-26
 

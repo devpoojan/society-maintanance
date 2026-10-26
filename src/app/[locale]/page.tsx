@@ -45,7 +45,7 @@ function HomeContent() {
 
           <div className="flex items-center gap-3">
             <LanguageSwitcher />
-            <Link href="/auth/login">
+            <Link href="/login">
               <Button size="sm" className="font-medium gap-1.5 shadow-sm">
                 <span>{tNav('login')}</span>
                 <ArrowRight className="w-3.5 h-3.5" />
@@ -71,15 +71,20 @@ function HomeContent() {
           </p>
 
           <div className="flex flex-wrap items-center justify-center gap-4 pt-4">
-            <Link href="/auth/login">
+            <Link href="/login">
               <Button size="lg" className="px-8 shadow-md font-medium text-base gap-2">
                 <span>{tNav('login')}</span>
                 <ArrowRight className="w-4 h-4" />
               </Button>
             </Link>
-            <Link href="/setup">
-              <Button size="lg" variant="outline" className="px-8 font-medium text-base border-border bg-card hover:bg-muted/50">
-                <span>Society Setup Wizard</span>
+            <Link href="/admin/dashboard">
+              <Button size="lg" variant="outline" className="px-6 font-medium text-base border-border bg-card hover:bg-muted/50">
+                <span>Admin Dashboard</span>
+              </Button>
+            </Link>
+            <Link href="/member/dashboard">
+              <Button size="lg" variant="outline" className="px-6 font-medium text-base border-border bg-card hover:bg-muted/50">
+                <span>Member Dashboard</span>
               </Button>
             </Link>
           </div>

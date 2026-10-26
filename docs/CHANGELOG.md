@@ -74,8 +74,16 @@ All notable project changes should be documented here.
   - Comprehensive unit tests for categories, income, expenses, and reversals (70/70 tests passing).
   - English and Gujarati translation parity for income and expenses modules.
 
+- Phase 8 Dashboards & Portals:
+  - Admin Dashboard API (`/api/dashboard/admin`) aggregating real-time KPI metrics (available balance, total collected, outstanding dues, total expenses, active flats, member count), 6-month cash flow trends, category expense distribution, and recent payment feeds.
+  - Member Dashboard API (`/api/dashboard/member`) with multi-flat switcher support and personal financial metrics (outstanding dues, advance balance, timeline, payments, special charges).
+  - Shared navigation shell component (`src/components/layout/AppNavbar.tsx`) featuring bilingual switcher and auth session info.
+  - Interactive Admin Dashboard (`/[locale]/admin/dashboard`) with 6 KPI cards, Recharts area/bar charts, and manual billing run trigger.
+  - Interactive Member Dashboard (`/[locale]/member/dashboard`) with multi-flat switcher and tabbed views for bills timeline, payment receipts, and special charges.
+  - Updated homepage (`/[locale]/page.tsx`) with direct links to Admin and Member dashboards.
+
 ### Development Status
-Phases 1 through 7 completed and verified. 70 automated unit and integration tests passing across 21 test suites. Next.js production build passing with 35 pre-rendered routes, static pages, and dynamic endpoints.
+Phases 1 through 8 completed and verified. 70 automated unit and integration tests passing across 21 test suites. Next.js production build passing with 41 pre-rendered routes, static pages, and dynamic endpoints.
 
 ## Changelog Rules
 
