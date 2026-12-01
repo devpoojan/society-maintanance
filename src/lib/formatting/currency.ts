@@ -42,6 +42,8 @@ export function formatCurrency(paise: Paise, options: { includeDecimals?: boolea
   return formatted;
 }
 
+export const formatPaiseToRupees = formatCurrency;
+
 /**
  * Safe integer addition for paise.
  */
